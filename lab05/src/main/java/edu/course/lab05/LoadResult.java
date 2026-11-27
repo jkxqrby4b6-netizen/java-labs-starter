@@ -1,15 +1,21 @@
 package edu.course.lab05;
+
+import java.util.List;
+
 public final class LoadResult {
-    private final ProjectTask[] tasks;
-    private final ValidationError[] errors;
-    public LoadResult(ProjectTask[] tasks, ValidationError[] errors) {
-        this.tasks = tasks;
-        this.errors = errors;
+    private final List<ProjectTask> items;
+    private final List<ValidationError> errors;
+
+    public LoadResult(List<ProjectTask> items, List<ValidationError> errors) {
+        this.items = List.copyOf(items);
+        this.errors = List.copyOf(errors);
     }
-    public ProjectTask[] getTasks() {
-        return tasks;
+
+    public List<ProjectTask> getItems() {
+        return items;
     }
-    public ValidationError[] getErrors() {
+
+    public List<ValidationError> getErrors() {
         return errors;
     }
 }

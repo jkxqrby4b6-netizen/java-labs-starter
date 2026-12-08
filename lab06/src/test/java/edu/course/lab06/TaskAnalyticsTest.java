@@ -23,7 +23,7 @@ class TaskAnalyticsTest {
     }
 
     @Test
-    void groupByStatusShouldGroupTasksAndPreserveOrder() {
+    void groupByStatus() {
         List<ProjectTask> tasks = sampleTasks();
 
         Map<TaskStatus, List<ProjectTask>> grouped = TaskAnalytics.groupByStatus(tasks);
@@ -37,7 +37,7 @@ class TaskAnalyticsTest {
     }
 
     @Test
-    void groupByCategoryShouldGroupTasksByCategory() {
+    void groupByCategory() {
         List<ProjectTask> tasks = sampleTasks();
 
         Map<String, List<ProjectTask>> grouped = TaskAnalytics.groupByCategory(tasks);
@@ -48,7 +48,7 @@ class TaskAnalyticsTest {
     }
 
     @Test
-    void uniqueTasksShouldRemoveDuplicatesAndKeepFirstOccurrenceOrder() {
+    void uniqueTasks() {
         ProjectTask t1 = new ProjectTask("T-1", "Auth API", "Backend", TaskStatus.IN_PROGRESS, 6);
         ProjectTask t1Duplicate = new ProjectTask("T-1", "Auth API", "Backend", TaskStatus.IN_PROGRESS, 6);
         ProjectTask t2 = new ProjectTask("T-2", "UI layout", "Frontend", TaskStatus.TODO, 4);
@@ -66,7 +66,7 @@ class TaskAnalyticsTest {
     }
 
     @Test
-    void sortTasksByHoursThenIdShouldSortWithoutMutatingOriginalList() {
+    void sortTasksByHours() {
         List<ProjectTask> original = sampleTasks();
         List<ProjectTask> snapshotBefore = new ArrayList<>(original);
 

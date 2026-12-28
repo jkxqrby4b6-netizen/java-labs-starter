@@ -1,53 +1,31 @@
 package edu.course.lab03;
-class ProjectTask {
-    
-    private String id;
-    private String title;
-    private TaskStatus status;
-    private int estimatedHours;
 
-    public ProjectTask(String taskId, String taskTitle, int estimatedCompletionHours) {
-        if((taskId == "") || (taskTitle == "")) {
-            throw new IllegalArgumentException("Specify task Identificator and Title");
-        }
-        else {
-            this.id = taskId;
-            this.title = taskTitle;
-        }
-        if(estimatedCompletionHours < 0) {
-            throw new IllegalArgumentException("Task completion time cannot be negative");
-        }
-        if(estimatedCompletionHours == 0) {
-            this.estimatedHours = 24;
-        }
-        else {
-            this.estimatedHours = estimatedCompletionHours;
-        }
-        this.status = TaskStatus.CREATED;
+public class ProjectTask {
+    private final String title;
+    private final int effortHours;
+    private final String status;
+    private final int daysLeft;
+
+    public ProjectTask(String title, int effortHours, String status, int daysLeft) {
+        this.title = title;
+        this.effortHours = effortHours;
+        this.status = status;
+        this.daysLeft = daysLeft;
     }
-    public String changeStatus(TaskStatus newStatus) {
-        this.status = newStatus;
-        String message;
-        if (this.status != TaskStatus.DONE) {
-        message = "Changed task status to: " + newStatus;
-        }
-        else {
-            message = "Task is done!";
-        }
-        return message;
+
+    public String getTitle() {
+        return title;
     }
-    public TaskStatus getStatus() {
-        return this.status;
+
+    public int getEffortHours() {
+        return effortHours;
     }
-    public int getEstHours() {
-        return this.estimatedHours;
+
+    public String getStatus() {
+        return status;
     }
-    public boolean getCompletion() {
-        if (this.status == TaskStatus.DONE) {
-            return true;
-        }
-        else {
-            return false;
-        }
+
+    public int getDaysLeft() {
+        return daysLeft;
     }
 }

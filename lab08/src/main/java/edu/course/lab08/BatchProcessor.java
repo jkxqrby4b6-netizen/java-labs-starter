@@ -49,6 +49,9 @@ public final class BatchProcessor<T, R> {
             }
             results.add(TaskResult.failure(i, cause));
         } catch (InterruptedException error) {
+            for (int j = i; j < futures.size(); j++) {
+                futures.get(j).cancel(true);
+            }
             Thread.currentThread().interrupt();
             throw error;
         }

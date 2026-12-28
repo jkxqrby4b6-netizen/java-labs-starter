@@ -192,4 +192,51 @@ public void testCallerOwnsAndShutsDownExecutor() throws Exception {
     }
     Assertions.assertTrue(executor.isShutdown());
 }
+//доп
+@Test
+public void testCancelsPendingFuturesOnInterruption() throws Exception {
+    final BatchProcessor<String, String> processor = new BatchProcessor<String, String>();
+    final CountDownLatch firstStarted = new CountDownLatch(1);
+    final CountDownLatch blockForever = new CountDownLatch(1);
+    final CountDownLatch interruptedFlag = new CountDownLatch(1);
+
+    final TaskFunction<String, String> slowFunction = new TaskFunction<String, String>() {
+        @Override
+        public String apply(String input) throws Exception {
+            firstStarted.countDown();
+            blockForever.await();
+            return input;
+        }
+    };
+
+    final List<String> inputs = new ArrayList<String>();
+    inputs.add("first");
+    inputs.add("second");
+    inputs.add("third");
+
+    final ExecutorService executor = Executors.newFixedThreadPool(1);
+    try {
+        Thread caller = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    processor.processConcurrently(inputs, slowFunction, executor);
+                } catch (InterruptedException e) {
+                    interruptedFlag.countDown();
+                }
+            }
+        });
+
+        caller.start();
+        firstStarted.await();
+        caller.interrupt();
+        caller.join();
+
+        Assertions.assertEquals(0, interruptedFlag.getCount());
+    } finally {
+        blockForever.countDown();
+        executor.shutdownNow();
+    }
+}
+
 }

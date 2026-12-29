@@ -21,15 +21,15 @@ public void testEmptyInput() throws Exception {
     };
 
     List<String> empty = new ArrayList<String>();
-    List<TaskResult<Integer>> seqResults = processor.processSequentially(empty, lengthFunction);
+    List<TaskResult<Integer>> seqResults = processor.processSequentially(empty, lengthFunction); //пустой список 
     Assertions.assertTrue(seqResults.isEmpty());
 
     ExecutorService executor = Executors.newFixedThreadPool(2);
     try {
-        List<TaskResult<Integer>> concResults = processor.processConcurrently(empty, lengthFunction, executor);
+        List<TaskResult<Integer>> concResults = processor.processConcurrently(empty, lengthFunction, executor); //тоже пустой но с многопоточностью а не по порядку
         Assertions.assertTrue(concResults.isEmpty());
     } finally {
-        executor.shutdown();
+        executor.shutdown(); //закрываем тут а не в классе потому что и открывали тут. где отрыли там и закрыли
     }
 }
 
@@ -38,24 +38,24 @@ public void testMultipleSuccessfulTasks() throws Exception {
     BatchProcessor<String, Integer> processor = new BatchProcessor<String, Integer>();
     TaskFunction<String, Integer> lengthFunction = new TaskFunction<String, Integer>() {
         @Override
-        public Integer apply(String input) {
+        public Integer apply(String input) { //тоже переопределяем как в прошлом
             return input.length();
         }
     };
 
-    List<String> inputs = new ArrayList<String>();
+    List<String> inputs = new ArrayList<String>(); //тот самый входной ипнут 
     inputs.add("a");
     inputs.add("abcd");
     inputs.add("xy");
 
-    ExecutorService executor = Executors.newFixedThreadPool(2);
+    ExecutorService executor = Executors.newFixedThreadPool(2); //делаем 2 потока
     try {
-        List<TaskResult<Integer>> results = processor.processConcurrently(inputs, lengthFunction, executor);
+        List<TaskResult<Integer>> results = processor.processConcurrently(inputs, lengthFunction, executor); 
         Assertions.assertEquals(3, results.size());
 
-        Assertions.assertTrue(results.get(0).isSuccess());
+        Assertions.assertTrue(results.get(0).isSuccess()); //успешное выполнение задачи с инд 0 без эрроров
         Assertions.assertEquals(0, results.get(0).index());
-        Assertions.assertEquals(1, results.get(0).value());
+        Assertions.assertEquals(1, results.get(0).value()); 
 
         Assertions.assertTrue(results.get(1).isSuccess());
         Assertions.assertEquals(1, results.get(1).index());
@@ -70,7 +70,7 @@ public void testMultipleSuccessfulTasks() throws Exception {
 }
 
 @Test
-public void testOrderPreservedWhenSecondFinishesFirst() throws Exception {
+public void testOrderPreservedWhenSecondFinishesFirst() throws Exception { //
     BatchProcessor<String, String> processor = new BatchProcessor<String, String>();
     final CountDownLatch secondFinished = new CountDownLatch(1);
 

@@ -11,7 +11,7 @@ public final class BatchProcessor<T, R> {
         for (int i = 0; i < inputs.size(); i++) {  
             T item = inputs.get(i);
         try {
-            R value = function.apply(item);//переменная в которую кладем результат метода apply класса-реализации function (из T в R или ошибку) ()
+            R value = function.apply(item);
             results.add(TaskResult.success(i, value)); 
         } catch (Exception error) { 
             results.add(TaskResult.failure(i, error));
